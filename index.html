@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111619">
+  <meta name="description" content="用于检查 GitHub Pages 静态页面加载和 JavaScript 交互的测试页。">
+  <link rel="icon" href="data:,">
+  <title>GitHub Pages 测试页</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #111619;
+      color: #eef3f0;
+      font-synthesis: none;
+      --accent: #beff9e;
+      --muted: #a6b4ae;
+      --line: #33413c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: clamp(16px, 5vw, 64px);
+      background:
+        radial-gradient(ellipse at 50% 0%, #294236 0%, transparent 65%),
+        #111619;
+    }
+
+    main {
+      width: min(100%, 42rem);
+      margin-inline: auto;
+      padding: clamp(20px, 6vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #18211f;
+      box-shadow: 0 24px 75px #080e0b66;
+    }
+
+    .platform {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font: 600 .85rem/1.5 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1.16;
+    }
+
+    .intro {
+      margin: 16px 0 28px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .checks {
+      margin: 0 0 24px;
+      padding-inline: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #111917;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding-block: 14px;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .check + .check { border-top: 1px solid var(--line); }
+
+    dd {
+      margin: 0;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .passed { color: var(--accent); }
+
+    button {
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #152513;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #d8ffbf; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    button:disabled {
+      background: #31443a;
+      color: #d4e0d7;
+      cursor: default;
+    }
+
+    .script-hint { color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="platform">GitHub Pages</p>
+    <h1>静态网站测试</h1>
+    <p class="intro">如果能看到这个页面，说明 HTML 已加载。点击按钮，继续测试 JavaScript 交互。</p>
+
+    <dl class="checks">
+      <div class="check">
+        <dt>HTML 页面</dt>
+        <dd class="passed">已加载</dd>
+      </div>
+      <div class="check">
+        <dt>JavaScript 交互</dt>
+        <dd id="script-result" role="status" aria-atomic="true">待测试</dd>
+      </div>
+    </dl>
+
+    <button id="test-button" type="button" disabled>测试交互</button>
+    <noscript><p class="script-hint">浏览器当前未启用 JavaScript，无法运行交互测试。</p></noscript>
+  </main>
+  <script>
+    const testButton = document.querySelector('#test-button');
+    const scriptResult = document.querySelector('#script-result');
+    let clickCount = 0;
+
+    testButton.addEventListener('click', () => {
+      clickCount += 1;
+      scriptResult.textContent = `通过 · ${clickCount} 次`;
+      scriptResult.classList.add('passed');
+    });
+
+    testButton.disabled = false;
+  </script>
+</body>
+</html>
