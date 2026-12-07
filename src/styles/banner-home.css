@@ -18,6 +18,18 @@ html.is-page-transitioning .banner-home-text-overlay {
     display: none !important;
 }
 
+/* Personal banner: keep the portrait on the right unobstructed. */
+@media (min-width: 769px) {
+    #wallpaper-wrapper .banner-home-text-overlay > div { text-align: left !important; padding-left: 4%; }
+    .banner-home-text-overlay .banner-title { letter-spacing: -.045em; font-weight: 600; }
+}
+@media (max-width: 768px) {
+    #wallpaper-wrapper .banner-home-text-overlay { align-items: flex-end !important; padding-bottom: 5rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .banner-title, .banner-subtitle { animation: none !important; }
+}
+
 /* Banner text styles */
 .banner-title {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);

@@ -3,16 +3,16 @@ import type { MusicPlayerConfig } from "../types/musicConfig";
 // 音乐播放器配置
 export const musicPlayerConfig: MusicPlayerConfig = {
 	// 是否在导航栏显示音乐播放器入口
-	showInNavbar: false,
+	showInNavbar: true,
 
 	// 是否在侧边栏显示音乐播放器组件
-	showInSidebar: false,
+	showInSidebar: true,
 
 	// 使用方式："meting" 使用 Meting API，"local" 使用本地音乐列表
 	mode: "local",
 
 	// 默认音量 (0-1)
-	volume: 0.7,
+	volume: 0.35,
 
 	// 播放模式：'list'=列表循环, 'one'=单曲循环, 'random'=随机播放
 	playMode: "list",
@@ -21,7 +21,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	showLyrics: false,
 
 	// 是否启用底部悬浮歌词（桌面端为三行歌词，移动端为一行歌词，播放时显示允许手动关闭，重新播放后会再次展示）
-	showFloatingLyrics: true,
+	showFloatingLyrics: false,
 
 	// Meting API 配置
 	meting: {
@@ -51,10 +51,10 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	local: {
 		playlist: [
 			{
-				name: "使一颗心免于哀伤",
-				artist: "知更鸟 / HOYO-MiX / Chevy",
-				url: "/assets/music/使一颗心免于哀伤-哼唱.mp3",
-				cover: "/assets/music/cover/109951169585655912.webp",
+				name: "远航星的告别",
+				artist: "鸣潮先约电台 / jixwang / Tarokiki / Emi Evans",
+				url: "/assets/music/farewell-of-the-voyaging-star.mp3",
+				cover: "/assets/images/wuwa/avatar.webp",
 				lrc: "",
 			},
 		],

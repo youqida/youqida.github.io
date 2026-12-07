@@ -36,5 +36,8 @@
   "src:content/projects/images/firefly.avif": "b5b0b3bcb6bbe0e0df",
   "public:cover/workbench.jpg": "a7b0b8acb3bc9da5ae",
   "public:cover/circuit.jpg": "393e483c444d5a5a63",
-  "public:cover/blossom.jpg": "d2a7b4d1dbe8dbbcc4"
+  "public:cover/blossom.jpg": "d2a7b4d1dbe8dbbcc4",
+  "public:assets/images/wuwa/mobile.webp": "c3dccbd3e7dcb0c6ac",
+  "public:assets/images/wuwa/avatar.webp": "bdd9c2cfe6d5adc7a7",
+  "public:assets/images/wuwa/hero.webp": "7c8582b9ccc1a3b6a0"
 }

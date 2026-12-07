@@ -48,7 +48,9 @@ export const siteConfig: SiteConfig = {
 	subtitle: "个人博客",
 
 	// 站点 URL
-	site_url: process.env.PUBLIC_SITE_URL || "https://youqida.github.io",
+	site_url: import.meta.env?.PUBLIC_SITE_URL ||
+		(typeof process !== "undefined" ? process.env.PUBLIC_SITE_URL : undefined) ||
+		"https://youqida.github.io",
 
 	// 站点描述
 	description:
@@ -68,7 +70,7 @@ export const siteConfig: SiteConfig = {
 	// 主题色
 	themeColor: {
 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 278,
+		hue: 165,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
 		defaultMode: "light",
 	},
@@ -76,7 +78,7 @@ export const siteConfig: SiteConfig = {
 	// 页面整体宽度（单位：rem）
 	// 数值越大可以让页面内容区域更宽
 	// 在使用单侧栏边栏时，建议调低一些宽度以获得更好的视觉效果。
-	pageWidth: 100,
+	pageWidth: 84,
 
 	// 网站Card样式配置
 	card: {
@@ -112,12 +114,11 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "assets/images/logo/firefly-light.png",
-			valueDark: "assets/images/logo/firefly-dark.png",
-			alt: "🍀",
+			value: "/assets/images/wuwa/avatar.webp",
+			alt: "youqida",
 		},
 		// 导航栏标题
-		title: "youqida 的创意空间",
+		title: "youqida",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
@@ -141,7 +142,7 @@ export const siteConfig: SiteConfig = {
 	// 页面开关配置 - 控制特定页面的访问权限，设为false会返回404并自动隐藏对应的导航栏菜单项
 
 	// 分类导航栏开关，在首页和归档页顶部显示分类快捷导航
-	categoryBar: true,
+	categoryBar: false,
 
 	// 分类导航栏按钮样式
 	// "pill"：胶囊，主题色浅底圆角
