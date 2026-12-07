@@ -1,2 +1,2 @@
 # youqida.github.io
-HRUST ACM/ICPC实验室介绍
+youqida个人静态博客
